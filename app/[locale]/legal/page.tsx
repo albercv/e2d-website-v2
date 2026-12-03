@@ -51,7 +51,7 @@ export async function generateMetadata({ params }: LegalPageProps): Promise<Meta
       description: descriptions[locale] ?? descriptions.es,
     },
     robots: {
-      index: true,
+      index: false,
       follow: true,
     },
     keywords: [

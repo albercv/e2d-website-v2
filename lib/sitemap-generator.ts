@@ -78,9 +78,8 @@ export class SitemapGenerator {
     // Add blog posts
     entries.push(...this.generateBlogPosts(posts))
 
-    // Add legal pages
-    entries.push(...this.generateLegalPages())
-
+    // Legal pages are noindex (see app/[locale]/legal etc.): listing them in the
+    // sitemap would send contradictory signals.
     // Add pages that only exist in Spanish
     entries.push(...this.generateSpanishOnlyPages())
 
@@ -217,35 +216,6 @@ export class SitemapGenerator {
         },
       }
     })
-  }
-
-  /**
-   * Generate legal pages
-   */
-  private generateLegalPages(): SitemapEntry[] {
-    const legalPages = ["legal", "privacy", "cookies", "privacy/prospeccion"]
-    const pages: SitemapEntry[] = []
-
-    this.config.supportedLocales.forEach(locale => {
-      legalPages.forEach(page => {
-        pages.push({
-          url: `${this.config.baseUrl}/${locale}/${page}`,
-          lastModified: this.getStableDate(),
-          changeFrequency: "yearly",
-          priority: 0.3,
-          alternateLanguages: this.generateAlternateLanguages(`/${page}`),
-          aiMetadata: {
-            contentType: "legal",
-            importance: "low",
-            crawlPriority: 3,
-            lastContentUpdate: this.getStableDate(),
-            semanticTags: ["legal", page, "gdpr", "compliance"],
-          },
-        })
-      })
-    })
-
-    return pages
   }
 
   /**

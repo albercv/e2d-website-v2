@@ -47,7 +47,7 @@ export async function generateMetadata({ params }: ProspeccionPageProps): Promis
       description: DESCRIPTIONS[locale] ?? DESCRIPTIONS.es,
     },
     robots: {
-      index: true,
+      index: false,
       follow: true,
     },
   }
