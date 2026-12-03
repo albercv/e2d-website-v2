@@ -167,3 +167,9 @@ Desde una sesión aislada en un worktree, Write/Edit solo escriben dentro de ese
 ## 2026-10-20 — Identidad en JSON-LD: verificar titularidad, no coincidencia de nombre
 
 `github.com/albertocarrasco` era otra persona (API de GitHub: «Alberto Carrasco García», libnova). Solo se publican en `sameAs` perfiles acreditados: verificados (`github.com/albercv`: company Evolve2digital y dueño del repo) o confirmados por escrito por el titular (LinkedIn personal; Instagram, TikTok y X de la marca, el 2026-10-20). Los personales van en `Person.sameAs` y los de marca en `Organization.sameAs`; nunca se mezclan. Los IDs y perfiles compartidos viven en `lib/seo/entities.ts` (y en `lib/entities.ts` del portfolio); cambiar uno exige cambiar el otro.
+
+## 2026-12-03 — Probar un build en local sin tocar producción
+
+- `next build` falla al recoger datos de `/api/admin/chat/*` si falta `DATABASE_URL` (el backend del agente lo exige al importarse). Para un build de prueba basta una URL ficticia a un puerto cerrado: `DATABASE_URL=postgres://dummy:dummy@127.0.0.1:1/dummy`. Nunca la de producción.
+- `BLOG_POSTS_DIR` solo lo usa la escritura (`posts-write.ts`). `posts-runtime` lee `content/` de forma recursiva y solo ve los posts del volumen a través del symlink `content/posts`. Sin ese symlink, en local solo aparecen los posts del repo y los del volumen dan 404. No crear el symlink para hacer `next build` (BUG-16); para verificar basta con los posts del repo.
+- Servir la prueba con `next start -p <puerto libre> -H 127.0.0.1`, nunca 3000-3003, y pararla al acabar.
