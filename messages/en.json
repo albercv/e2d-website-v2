@@ -182,6 +182,10 @@
     "emailLabel": "Email me at {email}",
     "whatsappLabel": "Message me on WhatsApp"
   },
+  "latestPosts": {
+    "title": "Latest articles",
+    "seeAll": "See all articles"
+  },
   "chat": {
     "openLabel": "Chat with the AI assistant",
     "title": "E2D Assistant",
