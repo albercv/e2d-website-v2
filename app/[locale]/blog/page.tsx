@@ -1,5 +1,6 @@
 import { listPostsFromDisk, resolvePostCovers } from "@/lib/blog/posts-runtime"
 import { buildHreflangLanguages } from "@/lib/seo/hreflang"
+import { robotsForLocale } from "@/lib/seo/indexable-locales"
 import { buildBlogListUrl, paginatePosts } from "@/app/[locale]/blog/pagination"
 import { normalizeQuery, searchPosts } from "@/lib/blog/search"
 import { BlogList } from "@/components/blog/blog-list"
@@ -72,10 +73,7 @@ export async function generateMetadata({ params, searchParams }: BlogPageProps):
       title: titles[locale] ?? titles.es,
       description: descriptions[locale] ?? descriptions.es,
     },
-    robots: {
-      index: !query,
-      follow: true,
-    },
+    robots: robotsForLocale(locale, !query),
     keywords: [
       locale === "es" ? "automatización" : locale === "it" ? "automazione" : "automation",
       "chatbots",

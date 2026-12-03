@@ -138,7 +138,7 @@ describe("Prospecting annex page — generateMetadata", () => {
     const languages = meta.alternates?.languages as Record<string, string>
     expect(languages["es-ES"]).toBe("https://evolve2digital.com/es/privacy/prospeccion")
     expect(languages["en-US"]).toBe("https://evolve2digital.com/en/privacy/prospeccion")
-    expect(languages["it-IT"]).toBe("https://evolve2digital.com/it/privacy/prospeccion")
+    expect(languages["it-IT"]).toBeUndefined()
     expect(languages["x-default"]).toBe("https://evolve2digital.com/es/privacy/prospeccion")
   })
 

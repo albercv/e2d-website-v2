@@ -17,6 +17,7 @@
 import { listPostsFromDisk, type RuntimePost } from "./blog/posts-runtime"
 import { postModifiedDate } from "./blog/post-dates"
 import { buildHreflangLanguages, toRegionalHreflangKeys } from "./seo/hreflang"
+import { INDEXABLE_LOCALES, isIndexableLocale } from "./seo/indexable-locales"
 import { SPANISH_ONLY_PAGES } from "./seo/static-pages"
 import type { MetadataRoute } from "next"
 
@@ -51,7 +52,7 @@ export class SitemapGenerator {
   constructor(config: Partial<SitemapConfig> = {}) {
     this.config = {
       baseUrl: "https://evolve2digital.com",
-      supportedLocales: ["es", "en", "it"],
+      supportedLocales: [...INDEXABLE_LOCALES],
       excludePatterns: ["/api/", "/admin/", "/_next/", "/private/", "*.json"],
       includeAlternateLanguages: true,
       aiOptimization: true,
@@ -159,7 +160,8 @@ export class SitemapGenerator {
    * wordCount and tags — every field this method needs.
    */
   private generateBlogPosts(posts: RuntimePost[]): SitemapEntry[] {
-    const published = posts.filter(post => post.published)
+    // Posts of non-indexable locales (it) stay out of the sitemap.
+    const published = posts.filter(post => post.published && isIndexableLocale(post.locale))
 
     // Build sibling map once: translationKey → all published posts with that key
     const siblingMap = new Map<string, RuntimePost[]>()

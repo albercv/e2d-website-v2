@@ -94,15 +94,14 @@ body
     expect(urls).not.toContain("https://evolve2digital.com/es/blog/draft")
   })
 
-  it("includes static homepage and blog index entries for all locales", async () => {
+  it("includes static homepage and blog index entries for indexable locales", async () => {
     const sitemap = await mod.generateAISitemap()
     const urls = sitemap.map((e: any) => e.url)
     expect(urls).toContain("https://evolve2digital.com/es")
     expect(urls).toContain("https://evolve2digital.com/en")
-    expect(urls).toContain("https://evolve2digital.com/it")
+    expect(urls.some((u: string) => /\/it(\/|$)/.test(u))).toBe(false)
     expect(urls).toContain("https://evolve2digital.com/es/blog")
     expect(urls).toContain("https://evolve2digital.com/en/blog")
-    expect(urls).toContain("https://evolve2digital.com/it/blog")
   })
 
   it("does not include the docs index for any locale (docs are noindex)", async () => {
@@ -155,7 +154,7 @@ body
     expect(langs).toBeDefined()
     expect(langs["es-ES"]).toBe("https://evolve2digital.com/es")
     expect(langs["en-US"]).toBe("https://evolve2digital.com/en")
-    expect(langs["it-IT"]).toBe("https://evolve2digital.com/it")
+    expect(langs["it-IT"]).toBeUndefined()
     expect(langs["x-default"]).toBe("https://evolve2digital.com/es")
   })
 
@@ -166,7 +165,7 @@ body
     const langs = (blog as any).alternates?.languages as Record<string, string>
     expect(langs?.["es-ES"]).toBe("https://evolve2digital.com/es/blog")
     expect(langs?.["en-US"]).toBe("https://evolve2digital.com/en/blog")
-    expect(langs?.["it-IT"]).toBe("https://evolve2digital.com/it/blog")
+    expect(langs?.["it-IT"]).toBeUndefined()
     expect(langs?.["x-default"]).toBe("https://evolve2digital.com/es/blog")
   })
 

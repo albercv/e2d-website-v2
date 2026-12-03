@@ -4,6 +4,8 @@
 // y sitemap, unificado para que Google no reciba dos señales distintas para la
 // misma URL. Siempre se añade `x-default` apuntando al locale primario (es).
 
+import { isIndexableLocale } from "./indexable-locales"
+
 export type AppLocale = "es" | "en" | "it"
 
 /** Mapeo locale → código hreflang regional. */
@@ -26,7 +28,9 @@ export function buildHreflangLanguages(
 ): Record<string, string> {
   const out: Record<string, string> = {}
   for (const [loc, url] of Object.entries(urlByLocale)) {
-    if (url) out[LOCALE_HREFLANG[loc as AppLocale]] = url
+    // Non-indexable locales never appear as hreflang alternates: pointing to a
+    // noindex URL would make the annotation invalid.
+    if (url && isIndexableLocale(loc)) out[LOCALE_HREFLANG[loc as AppLocale]] = url
   }
   const xDefault = urlByLocale[xDefaultLocale] ?? Object.values(urlByLocale).find(Boolean)
   if (xDefault) out["x-default"] = xDefault
@@ -44,6 +48,7 @@ export function toRegionalHreflangKeys(
 ): Record<string, string> {
   const out: Record<string, string> = {}
   for (const [key, url] of Object.entries(langs)) {
+    if (key in LOCALE_HREFLANG && !isIndexableLocale(key)) continue
     out[LOCALE_HREFLANG[key as AppLocale] ?? key] = url
   }
   return out

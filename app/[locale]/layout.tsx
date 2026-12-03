@@ -1,6 +1,7 @@
 import type React from "react"
 import type { Metadata } from "next"
 import { buildHreflangLanguages } from "@/lib/seo/hreflang"
+import { robotsForLocale } from "@/lib/seo/indexable-locales"
 import { NextIntlClientProvider } from "next-intl"
 import { notFound } from "next/navigation"
 import { SiteGraphSchema } from "@/components/seo/json-ld"
@@ -70,10 +71,7 @@ export function generateMetadata({ params: { locale } }: { params: { locale: str
       description: descriptionByLocale[locale as keyof typeof descriptionByLocale] ?? descriptionByLocale.es,
       images: [`${baseUrl}/og-head.jpg`],
     },
-    robots: {
-      index: true,
-      follow: true,
-    },
+    robots: robotsForLocale(locale),
     keywords: keywordsByLocale[locale as keyof typeof keywordsByLocale] ?? keywordsByLocale.es,
   }
 }

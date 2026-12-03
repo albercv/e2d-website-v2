@@ -2,6 +2,7 @@ import { listPostsFromDisk, getCompiledPost, resolvePostCovers, type RuntimeLoca
 import { postModifiedDate } from "@/lib/blog/post-dates"
 import { buildBlogAlternates, toAbsoluteAlternates } from "@/lib/blog/alternates"
 import { buildHreflangLanguages } from "@/lib/seo/hreflang"
+import { robotsForLocale } from "@/lib/seo/indexable-locales"
 import { BlogPost } from "@/components/blog/blog-post"
 import { Navigation } from "@/components/layout/navigation"
 import { Footer } from "@/components/layout/footer"
@@ -74,10 +75,7 @@ export async function generateMetadata({ params }: BlogPostPageProps): Promise<M
       description,
       images: [post.cover || "/og-head.jpg"],
     },
-    robots: {
-      index: true,
-      follow: true,
-    },
+    robots: robotsForLocale(locale),
     keywords: post.tags ?? undefined,
   }
 }
