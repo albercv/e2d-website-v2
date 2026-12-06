@@ -226,6 +226,14 @@ const nextConfig = {
         destination: "/es/rss.xml",
         permanent: true,
       },
+      // Duplicate post: the longer article is kept, the old slug consolidates
+      // its signals there. Done here (not in the post) because posts live in
+      // the production volume.
+      {
+        source: "/es/blog/software-personal-crea-tus-herramientas-con-ia-en-tu-pyme",
+        destination: "/es/blog/software-personal-crear-tus-propias-herramientas-con-ia",
+        permanent: true,
+      },
     ]
   },
 }

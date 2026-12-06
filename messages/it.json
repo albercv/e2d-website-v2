@@ -182,6 +182,10 @@
     "emailLabel": "Scrivimi a {email}",
     "whatsappLabel": "Scrivimi su WhatsApp"
   },
+  "latestPosts": {
+    "title": "Ultimi articoli",
+    "seeAll": "Vedi tutti gli articoli"
+  },
   "chat": {
     "openLabel": "Chatta con l'assistente IA",
     "title": "Assistente E2D",

@@ -15,6 +15,7 @@ import {
 } from "@/components/pages/automation/automation-control"
 import { AREA_SERVED } from "@/lib/seo/entities"
 import { pageBreadcrumb, servicePageNodes } from "@/lib/seo/page-nodes"
+import { LatestPosts } from "@/components/blog/latest-posts"
 import { spanishOnlyMetadata } from "@/lib/seo/static-pages"
 import { AGENT_PRICE_PAGES } from "@/lib/showcase/price-pages"
 
@@ -35,6 +36,9 @@ const RELATED = [
 interface AutomationPageProps {
   params: Promise<{ locale: string }>
 }
+
+// ISR so the latest-posts block picks up new posts without a rebuild.
+export const revalidate = 3600
 
 export function generateMetadata(): Metadata {
   return spanishOnlyMetadata({ slug: SLUG, title: TITLE, description: DESCRIPTION })
@@ -65,6 +69,7 @@ export default async function AutomationPage({ params }: AutomationPageProps) {
         <AutomationHumans />
         <AutomationLimits />
         <AutomationMaintenance />
+        <LatestPosts locale={locale} compact />
         <PageContact related={RELATED} />
       </PageContainer>
     </SpanishOnlyPage>
