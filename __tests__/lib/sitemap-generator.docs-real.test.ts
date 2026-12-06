@@ -72,15 +72,4 @@ describe("lastModified stability", () => {
     // And it must not be the time this test ran (i.e. not new Date() at call time)
     expect(ts1).toBeLessThan(before + 100)
   })
-
-  it("legal lastModified is stable and not new Date() at call time", async () => {
-    // Legal pages share the stable date that docs entries used before noindex.
-    const before = Date.now()
-    const sitemap = await mod.generateAISitemap()
-    const legalEntry = sitemap.find((e: any) => e.url === "https://evolve2digital.com/es/legal")
-    expect(legalEntry).toBeDefined()
-    const ts = new Date(legalEntry!.lastModified as any).getTime()
-    // Must be a real date in the past, not generated at test-run time
-    expect(ts).toBeLessThan(before)
-  })
 })

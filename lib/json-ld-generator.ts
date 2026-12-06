@@ -160,7 +160,7 @@ export class JsonLdGenerator {
       datePublished: post.datePublished,
       dateModified: post.dateModified || post.datePublished,
       url: fullUrl,
-      image: post.image ? `${baseUrl}${post.image}` : `${baseUrl}/og-image.png`,
+      image: post.image ? `${baseUrl}${post.image}` : `${baseUrl}/og-head.jpg`,
       inLanguage: post.locale === "es" ? "es-ES" : "en-US",
       mainEntityOfPage: {
         "@type": "WebPage",

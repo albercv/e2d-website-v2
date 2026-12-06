@@ -51,7 +51,7 @@ export async function generateMetadata({ params }: CookiesPageProps): Promise<Me
       description: descriptions[locale] ?? descriptions.es,
     },
     robots: {
-      index: true,
+      index: false,
       follow: true,
     },
     keywords: [

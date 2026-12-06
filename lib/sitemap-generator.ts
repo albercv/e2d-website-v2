@@ -17,6 +17,7 @@
 import { listPostsFromDisk, type RuntimePost } from "./blog/posts-runtime"
 import { postModifiedDate } from "./blog/post-dates"
 import { buildHreflangLanguages, toRegionalHreflangKeys } from "./seo/hreflang"
+import { INDEXABLE_LOCALES, isIndexableLocale } from "./seo/indexable-locales"
 import { SPANISH_ONLY_PAGES } from "./seo/static-pages"
 import type { MetadataRoute } from "next"
 
@@ -51,7 +52,7 @@ export class SitemapGenerator {
   constructor(config: Partial<SitemapConfig> = {}) {
     this.config = {
       baseUrl: "https://evolve2digital.com",
-      supportedLocales: ["es", "en", "it"],
+      supportedLocales: [...INDEXABLE_LOCALES],
       excludePatterns: ["/api/", "/admin/", "/_next/", "/private/", "*.json"],
       includeAlternateLanguages: true,
       aiOptimization: true,
@@ -78,9 +79,8 @@ export class SitemapGenerator {
     // Add blog posts
     entries.push(...this.generateBlogPosts(posts))
 
-    // Add legal pages
-    entries.push(...this.generateLegalPages())
-
+    // Legal pages are noindex (see app/[locale]/legal etc.): listing them in the
+    // sitemap would send contradictory signals.
     // Add pages that only exist in Spanish
     entries.push(...this.generateSpanishOnlyPages())
 
@@ -160,7 +160,8 @@ export class SitemapGenerator {
    * wordCount and tags — every field this method needs.
    */
   private generateBlogPosts(posts: RuntimePost[]): SitemapEntry[] {
-    const published = posts.filter(post => post.published)
+    // Posts of non-indexable locales (it) stay out of the sitemap.
+    const published = posts.filter(post => post.published && isIndexableLocale(post.locale))
 
     // Build sibling map once: translationKey → all published posts with that key
     const siblingMap = new Map<string, RuntimePost[]>()
@@ -217,35 +218,6 @@ export class SitemapGenerator {
         },
       }
     })
-  }
-
-  /**
-   * Generate legal pages
-   */
-  private generateLegalPages(): SitemapEntry[] {
-    const legalPages = ["legal", "privacy", "cookies", "privacy/prospeccion"]
-    const pages: SitemapEntry[] = []
-
-    this.config.supportedLocales.forEach(locale => {
-      legalPages.forEach(page => {
-        pages.push({
-          url: `${this.config.baseUrl}/${locale}/${page}`,
-          lastModified: this.getStableDate(),
-          changeFrequency: "yearly",
-          priority: 0.3,
-          alternateLanguages: this.generateAlternateLanguages(`/${page}`),
-          aiMetadata: {
-            contentType: "legal",
-            importance: "low",
-            crawlPriority: 3,
-            lastContentUpdate: this.getStableDate(),
-            semanticTags: ["legal", page, "gdpr", "compliance"],
-          },
-        })
-      })
-    })
-
-    return pages
   }
 
   /**

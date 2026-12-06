@@ -5,9 +5,15 @@ import { Footer } from "@/components/layout/footer"
 import { Navigation } from "@/components/layout/navigation"
 import { Suspense } from "react"
 import { ProjectsSectionLazy, AboutSectionLazy, AdaptSectionLazy, FaqSectionLazy } from "@/components/performance/lazy-components"
+import { LatestPosts } from "@/components/blog/latest-posts"
 import { ChatPanel } from "@/components/chat/chat-panel"
 
-export default function HomePage() {
+// ISR: new posts show up within an hour without a rebuild (posts are read from
+// disk at runtime). Never force-dynamic here: the home is prerendered on purpose.
+export const revalidate = 3600
+
+export default async function HomePage({ params }: { params: Promise<{ locale: string }> }) {
+  const { locale } = await params
   return (
     <div className="min-h-screen bg-background">
       <Navigation />
@@ -29,6 +35,8 @@ export default function HomePage() {
         <Suspense fallback={<div className="py-24 bg-muted/30 animate-pulse" />}>
           <AdaptSectionLazy />
         </Suspense>
+
+        <LatestPosts locale={locale} />
 
         {/* Destino del ContactAction del JSON-LD (#contact): sin lazy para que el id esté en el HTML del servidor */}
         <ContactSection />

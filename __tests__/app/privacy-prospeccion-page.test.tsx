@@ -131,14 +131,14 @@ describe("Prospecting annex page — es content wording (unchanged)", () => {
 })
 
 describe("Prospecting annex page — generateMetadata", () => {
-  it.each(["es", "en", "it"] as const)("%s: canonical, hreflang and robots index true", async (locale) => {
+  it.each(["es", "en", "it"] as const)("%s: canonical, hreflang and robots noindex", async (locale) => {
     const meta = await generateMetadata({ params: Promise.resolve({ locale }) })
     expect(meta.alternates?.canonical).toBe(`https://evolve2digital.com/${locale}/privacy/prospeccion`)
-    expect(meta.robots).toMatchObject({ index: true, follow: true })
+    expect(meta.robots).toMatchObject({ index: false, follow: true })
     const languages = meta.alternates?.languages as Record<string, string>
     expect(languages["es-ES"]).toBe("https://evolve2digital.com/es/privacy/prospeccion")
     expect(languages["en-US"]).toBe("https://evolve2digital.com/en/privacy/prospeccion")
-    expect(languages["it-IT"]).toBe("https://evolve2digital.com/it/privacy/prospeccion")
+    expect(languages["it-IT"]).toBeUndefined()
     expect(languages["x-default"]).toBe("https://evolve2digital.com/es/privacy/prospeccion")
   })
 

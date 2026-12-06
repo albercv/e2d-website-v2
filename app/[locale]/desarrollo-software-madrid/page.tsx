@@ -11,6 +11,7 @@ import { SoftwareBudget } from "@/components/pages/software/software-budget"
 import { SoftwareExamples } from "@/components/pages/software/software-examples"
 import { SoftwareLocation, SoftwareMaintenance } from "@/components/pages/software/software-maintenance"
 import { pageBreadcrumb, servicePageNodes } from "@/lib/seo/page-nodes"
+import { LatestPosts } from "@/components/blog/latest-posts"
 import { spanishOnlyMetadata } from "@/lib/seo/static-pages"
 
 const SLUG = "desarrollo-software-madrid"
@@ -33,6 +34,9 @@ const RELATED = [
 interface SoftwarePageProps {
   params: Promise<{ locale: string }>
 }
+
+// ISR so the latest-posts block picks up new posts without a rebuild.
+export const revalidate = 3600
 
 export function generateMetadata(): Metadata {
   return spanishOnlyMetadata({ slug: SLUG, title: TITLE, description: DESCRIPTION })
@@ -64,6 +68,7 @@ export default async function SoftwarePage({ params }: SoftwarePageProps) {
         <SoftwareExamples />
         <SoftwareMaintenance />
         <SoftwareLocation />
+        <LatestPosts locale={locale} compact />
         <PageContact related={RELATED} />
       </PageContainer>
     </SpanishOnlyPage>

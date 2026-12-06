@@ -14,6 +14,8 @@ jest.mock("next/navigation", () => ({
   useRouter: () => ({ push: jest.fn() }),
 }))
 jest.mock("@/components/contact/contact-modal", () => ({ ContactModal: () => null }))
+// Async server component: React 18 test renderer cannot resolve it; covered in latest-posts.test.tsx.
+jest.mock("@/components/blog/latest-posts", () => ({ LatestPosts: () => null }))
 
 import SoftwarePage, { generateMetadata as softwareMetadata } from "@/app/[locale]/desarrollo-software-madrid/page"
 import AutomationPage, { generateMetadata as automationMetadata } from "@/app/[locale]/automatizacion-procesos-ia/page"

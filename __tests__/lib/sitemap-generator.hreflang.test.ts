@@ -37,7 +37,7 @@ afterEach(() => {
 })
 
 describe("hreflang alternates for blog posts", () => {
-  it("uses the real sibling slug per locale when all three locales exist", async () => {
+  it("uses the real sibling slug per locale when all three locales exist (it never listed)", async () => {
     // Three translations of the same post — all share translationKey but have
     // language-specific slugs, which is how this blog works.
     writeMdx(
@@ -92,7 +92,8 @@ body`
     // Each locale must use its own real slug, not the ES slug
     expect(langs["es-ES"]).toBe("https://evolve2digital.com/es/blog/arquitectura-microservicios-sistemas-escalables")
     expect(langs["en-US"]).toBe("https://evolve2digital.com/en/blog/microservices-architecture-scalable-systems")
-    expect(langs["it-IT"]).toBe("https://evolve2digital.com/it/blog/architettura-microservizi-sistemi-scalabili")
+    expect(langs["it-IT"]).toBeUndefined()
+    expect(sitemap.map((e: any) => e.url).some((u: string) => u.includes("/it/"))).toBe(false)
     expect(langs["x-default"]).toBe("https://evolve2digital.com/es/blog/arquitectura-microservicios-sistemas-escalables")
   })
 
@@ -219,7 +220,7 @@ body`
 
     expect(langs["es-ES"]).toBeUndefined()
     expect(langs["en-US"]).toBe("https://evolve2digital.com/en/blog/en-only-post")
-    expect(langs["it-IT"]).toBe("https://evolve2digital.com/it/blog/it-only-post")
+    expect(langs["it-IT"]).toBeUndefined()
     // x-default = EN (first alphabetically among available locales, no ES)
     expect(langs["x-default"]).toBe("https://evolve2digital.com/en/blog/en-only-post")
   })
