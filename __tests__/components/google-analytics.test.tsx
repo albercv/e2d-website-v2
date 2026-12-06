@@ -2,7 +2,8 @@
 import { render } from "@testing-library/react"
 import * as ReactActual from "react"
 
-jest.mock("next/navigation", () => ({ usePathname: () => "/es" }))
+let mockPathname = "/es"
+jest.mock("next/navigation", () => ({ usePathname: () => mockPathname }))
 jest.mock("next/script", () => ({
   __esModule: true,
   default: ({ src, strategy }: { src?: string; strategy?: string }) => (
@@ -36,6 +37,7 @@ describe("GoogleAnalytics", () => {
   beforeEach(() => {
     process.env = { ...env, NODE_ENV: "production", NEXT_PUBLIC_GA_MEASUREMENT_ID: "G-TEST" }
     window.dataLayer = []
+    mockPathname = "/es"
   })
 
   afterEach(() => {
@@ -48,15 +50,28 @@ describe("GoogleAnalytics", () => {
     expect(getByTestId("gtag")).toHaveAttribute("data-strategy", "lazyOnload")
     expect(getByTestId("gtag")).toHaveAttribute("src", "https://www.googletagmanager.com/gtag/js?id=G-TEST")
     const commands = window.dataLayer.map((args) => Array.from(args as ArrayLike<unknown>)[0])
-    // Pre-existing, out-of-scope bug (unrelated to the strategy change this
-    // task makes): the component's pathname effect pushes a "page_view" on
-    // mount because the init effect already sets initialMountDone.current to
-    // true within that same initial-mount commit, so by the time the
-    // pathname effect's "skip the first render" guard runs, it no longer
-    // blocks -- the landing page ends up counted twice. Asserting the real,
-    // current behavior here rather than the guard's intended one; tracked
-    // separately. When that bug is fixed, this assertion must drop the
-    // trailing "event".
-    expect(commands).toEqual(["js", "consent", "config", "event"])
+    // config already sends the landing page_view; no extra event page_view.
+    expect(commands).toEqual(["js", "consent", "config"])
+  })
+
+  const pageViewEvents = () =>
+    window.dataLayer
+      .map((args) => Array.from(args as ArrayLike<unknown>))
+      .filter(([cmd, name]) => cmd === "event" && name === "page_view")
+
+  it("sends exactly one page_view event after a client-side pathname change", () => {
+    const GoogleAnalytics = loadGoogleAnalytics()
+    const { rerender } = render(<GoogleAnalytics />)
+    expect(pageViewEvents()).toHaveLength(0)
+    mockPathname = "/es/blog"
+    rerender(<GoogleAnalytics />)
+    expect(pageViewEvents()).toHaveLength(1)
+  })
+
+  it("sends no page_view event when rerendered with the same pathname", () => {
+    const GoogleAnalytics = loadGoogleAnalytics()
+    const { rerender } = render(<GoogleAnalytics />)
+    rerender(<GoogleAnalytics />)
+    expect(pageViewEvents()).toHaveLength(0)
   })
 })

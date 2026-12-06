@@ -15,9 +15,10 @@ declare global {
 
 export function GoogleAnalytics() {
   const pathname = usePathname()
-  // Track whether the initial mount has already fired its page_view via gtag("config",...)
-  // so the pathname effect skips the first run and avoids a duplicate hit.
-  const initialMountDone = useRef(false)
+  // Last pathname already reported. null until the pathname effect first runs:
+  // that run only records the landing path, because gtag("config",...) in the
+  // init effect already sent its page_view.
+  const lastTrackedPathname = useRef<string | null>(null)
 
   // Gate everything on production + measurement ID present.
   // Dev/staging traffic must never reach GA — it inflates metrics and
@@ -54,14 +55,20 @@ export function GoogleAnalytics() {
       page_title: document.title,
       page_location: window.location.href,
     })
-
-    initialMountDone.current = true
   }, [isEnabled])
 
   useEffect(() => {
-    // Skip the first render — gtag("config",...) in the init effect already
-    // sends the landing page_view; firing again here would double-count it.
-    if (!isEnabled || !initialMountDone.current) return
+    if (!isEnabled) return
+
+    // Both effects run in the same commit on mount, so a "mount done" boolean
+    // set by the init effect is already true here and never guards anything.
+    // Comparing against the last tracked path is order-independent.
+    if (lastTrackedPathname.current === null) {
+      lastTrackedPathname.current = pathname
+      return
+    }
+    if (lastTrackedPathname.current === pathname) return
+    lastTrackedPathname.current = pathname
 
     window.gtag("event", "page_view", {
       page_location: window.location.href,
