@@ -1,4 +1,7 @@
-# Mapa de enlazado interno (pendiente de OK)
+# Mapa de enlazado interno (aplicado el 2026-12-14, solo volumen)
+
+Alberto aprobó «solo los 39 en vivo». La sección del repositorio **no** está aplicada.
+Copias previas: `/var/backups/e2d-posts-edited/*.20261214T092744Z.pre-links.mdx`.
 
 En **negrita**, lo que se añade. El resto ya está en el artículo. Enlaces relativos (misma pestaña).
 Para aprobar: «OK todo», «OK solo volumen» o los números a quitar (por ejemplo «sin ES 7 ni EN 12»).
