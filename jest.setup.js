@@ -29,6 +29,10 @@ jest.mock('next-mdx-remote/serialize', () => ({
   serialize: (source) => Promise.resolve({ compiledSource: source, frontmatter: {}, scope: {} }),
 }))
 
+// remark-gfm es ESM puro por el mismo motivo y getCompiledPost lo importa junto a
+// serialize. Con serialize mockeado el plugin nunca se ejecuta, basta un stub.
+jest.mock('remark-gfm', () => ({ __esModule: true, default: () => {} }))
+
 jest.mock('next-intl', () => ({
   useLocale: () => 'es',
   useTranslations: () => (key) => key,

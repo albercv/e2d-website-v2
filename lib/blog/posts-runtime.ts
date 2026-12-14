@@ -241,6 +241,7 @@ export async function getCompiledPost(
   // en tests que no compilan MDX. Importar dentro de la función mantiene el
   // módulo cargable bajo CommonJS y solo paga el coste cuando es necesario.
   const { serialize } = await import("next-mdx-remote/serialize")
+  const { default: remarkGfm } = await import("remark-gfm")
   // blockJS: false permite expresiones JS en props JSX (ej: <ProsCons
   // pros={[...]} cons={[...]} />). El default `blockJS: true` está pensado
   // para MDX de origen no confiable; aquí el contenido es nuestro y vive
@@ -248,6 +249,7 @@ export async function getCompiledPost(
   const compiled = await serialize(expandedBody, {
     parseFrontmatter: false,
     blockJS: false,
+    mdxOptions: { remarkPlugins: [remarkGfm] },
   })
   return {
     ...post,
