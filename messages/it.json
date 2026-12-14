@@ -77,6 +77,10 @@
     "profileLink": "Di più sul mio lavoro (pagina in spagnolo)"
   },
   "blog": {
+    "contactCta": {
+      "heading": "Parliamo del tuo progetto?",
+      "button": "Contattami"
+    },
     "list": {
       "title": "Blog",
       "subtitle": "Articoli su automazione, sviluppo web e tecnologia per le PMI"
