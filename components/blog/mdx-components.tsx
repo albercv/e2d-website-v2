@@ -233,6 +233,26 @@ export const MDXComponents: MDXComponentsType = {
     </pre>
   ),
   hr: () => <hr className="my-10 border-border/50" />,
+  // Tables (GFM). The wrapper scrolls sideways and the cells keep a minimum
+  // width, so wide tables are not squeezed into unreadable columns on mobile.
+  // `style` carries the column alignment from the delimiter row.
+  table: ({ children }) => (
+    <div className="my-7 overflow-x-auto rounded-lg border border-border">
+      <table className="w-full border-collapse text-left text-sm">{children}</table>
+    </div>
+  ),
+  thead: ({ children }) => <thead className="bg-muted/50">{children}</thead>,
+  tr: ({ children }) => <tr className="border-b border-border/60 last:border-b-0">{children}</tr>,
+  th: ({ children, style }) => (
+    <th style={style} className="min-w-[8rem] px-3 py-3 align-top font-semibold text-foreground">
+      {children}
+    </th>
+  ),
+  td: ({ children, style }) => (
+    <td style={style} className="min-w-[8rem] px-3 py-3 align-top leading-relaxed text-foreground/90">
+      {children}
+    </td>
+  ),
   a: ({ href, children }) => (
     <a
       href={href}

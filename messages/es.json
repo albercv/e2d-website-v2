@@ -77,6 +77,10 @@
     "profileLink": "Más sobre mi trabajo"
   },
   "blog": {
+    "contactCta": {
+      "heading": "¿Hablamos de tu proyecto?",
+      "button": "Contactar"
+    },
     "list": {
       "title": "Blog",
       "subtitle": "Artículos sobre automatización, desarrollo web y tecnología para PYMEs"
