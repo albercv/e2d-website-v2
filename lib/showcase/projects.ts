@@ -26,6 +26,10 @@ export const FERDY_POST_PATH = "/es/blog/de-atender-curiosos-a-cerrar-clientes-l
 export const MCP_BLOG_POST_PATH =
   "/es/blog/llevo-meses-sin-abrir-el-editor-de-mi-blog-publico-hablando-con-claude"
 export const SKILLS_DEMO_POST_PATH = "/es/blog/automatizaciones-para-empresas-con-ia-dos-casos-reales"
+export const TSOTS_POST_PATH = "/es/blog/editar-videos-con-ia-en-mac-gratis-y-de-codigo-abierto"
+export const ODIN_POST_PATH = "/es/blog/cerebro-digital-empresarial-que-es-el-proyecto-odin"
+export const NEURAL_COLOSSEUM_POST_PATH =
+  "/es/blog/modelos-de-decision-de-ia-miralos-decidir-en-un-videojuego"
 export const LEGAL_NOTICE_PATH = "/es/legal"
 export const CONTACT_HREF = "/es#contact"
 export const CONTACT_EMAIL = "hello@evolve2digital.com"
@@ -102,6 +106,41 @@ export const OWN_SITE_ASSISTANT: ShowcaseProject = {
   summary: "Un asistente que responde a las preguntas de los visitantes a partir del contenido del blog.",
 }
 
+export const OWN_TSOTS: ShowcaseProject = {
+  id: "tsots",
+  name: "The Silence of the Shorts (TSOTS)",
+  evidence: "own",
+  url: "https://github.com/albercv/tsots",
+  domain: "github.com/albercv/tsots",
+  postPath: TSOTS_POST_PATH,
+  postLinkText: "Leer cómo funciona",
+  summary:
+    "App de código abierto para Mac que deja un vídeo hablado listo para publicar: limpia la voz, corta los silencios, pone subtítulos y saca shorts verticales. El trabajo pesado se hace en el propio Mac.",
+}
+
+// No url on purpose: the project is not public yet.
+export const OWN_ODIN: ShowcaseProject = {
+  id: "odin",
+  name: "Odín, gestión documental con IA",
+  evidence: "own",
+  postPath: ODIN_POST_PATH,
+  postLinkText: "Leer qué es Odín",
+  summary:
+    "Plataforma que estoy construyendo para ordenar los documentos de una empresa por proyecto y consultarlos desde un asistente de IA a través de un conector MCP. Sigue en desarrollo.",
+}
+
+export const OWN_NEURAL_COLOSSEUM: ShowcaseProject = {
+  id: "neural-colosseum",
+  name: "Coliseo Neuronal (Neural Colosseum)",
+  evidence: "own",
+  url: "https://github.com/albercv/NeuralColosseum",
+  domain: "github.com/albercv/NeuralColosseum",
+  postPath: NEURAL_COLOSSEUM_POST_PATH,
+  postLinkText: "Leer cómo juegan los modelos",
+  summary:
+    "Videojuego de código abierto para macOS en el que modelos de decisión locales de Ollama compiten entre sí y se ven sus probabilidades en pantalla. Sirve para comparar modelos en una tarea con reglas.",
+}
+
 export const DEMO_CLAUDE_SKILLS: ShowcaseProject = {
   id: "claude-code-skills",
   name: "Análisis de dos skills de Claude Code",
@@ -120,6 +159,15 @@ export const OWN_PORTFOLIO: ShowcaseProject = {
   domain: "e2dprojects.com",
   summary: "El portfolio donde reúno los proyectos que he desarrollado.",
 }
+
+export const OWN_PROJECTS: readonly ShowcaseProject[] = [
+  OWN_BLOG_PUBLISHING,
+  OWN_SITE_ASSISTANT,
+  OWN_TSOTS,
+  OWN_ODIN,
+  OWN_NEURAL_COLOSSEUM,
+  OWN_PORTFOLIO,
+]
 
 export const DELIVERED_PROJECTS: readonly ShowcaseProject[] = [
   FERDY,
