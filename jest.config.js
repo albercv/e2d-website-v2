@@ -44,5 +44,25 @@ const customJestConfig = {
   },
 }
 
+// next-intl and its formatter ship as ESM only. Transform them so a test can
+// `jest.unmock('next-intl')` and render against the real provider and message
+// files. next/jest ignores node_modules, so its patterns have to be replaced.
+const ESM_PACKAGES = [
+  'next-mdx-remote',
+  '@mdx-js/react',
+  'next-intl',
+  'use-intl',
+  'intl-messageformat',
+  '@formatjs',
+  '@schummar',
+]
+
 // createJestConfig is exported this way to ensure that next/jest can load the Next.js config which is async
-module.exports = createJestConfig(customJestConfig)
+module.exports = async () => {
+  const config = await createJestConfig(customJestConfig)()
+  config.transformIgnorePatterns = [
+    `/node_modules/(?!(${ESM_PACKAGES.join('|')})/)`,
+    '^.+\\.module\\.(css|sass|scss)$',
+  ]
+  return config
+}

@@ -173,3 +173,13 @@ Desde una sesión aislada en un worktree, Write/Edit solo escriben dentro de ese
 - `next build` falla al recoger datos de `/api/admin/chat/*` si falta `DATABASE_URL` (el backend del agente lo exige al importarse). Para un build de prueba basta una URL ficticia a un puerto cerrado: `DATABASE_URL=postgres://dummy:dummy@127.0.0.1:1/dummy`. Nunca la de producción.
 - `BLOG_POSTS_DIR` solo lo usa la escritura (`posts-write.ts`). `posts-runtime` lee `content/` de forma recursiva y solo ve los posts del volumen a través del symlink `content/posts`. Sin ese symlink, en local solo aparecen los posts del repo y los del volumen dan 404. No crear el symlink para hacer `next build` (BUG-16); para verificar basta con los posts del repo.
 - Servir la prueba con `next start -p <puerto libre> -H 127.0.0.1`, nunca 3000-3003, y pararla al acabar.
+
+## 2026-12-14 — Un fix que «no funciona en runtime» puede estar revertido
+
+**Síntoma**: el marker `[contact]` seguía en español en `/en` e `/it` aunque el commit `cb6f409` lo traducía y sus tests pasaban.
+
+**Causa**: `537aff9` revirtió el merge de ese fix el mismo día. `git branch --contains cb6f409` sigue diciendo que está en `develop` (el commit es ancestro), pero su contenido no.
+
+**Patrón a aplicar**:
+- Antes de depurar un fix que «no funciona», revisar `git log --format='%h %ad %s' -- <fichero>` y leer el código actual, no el diff del commit.
+- El mock global de `next-intl` (`jest.setup.js`) devuelve claves y el locale `es` fijo. Para probar traducciones: `jest.unmock('next-intl')` y renderizar con `NextIntlClientProvider` y los `messages/*.json` reales.
