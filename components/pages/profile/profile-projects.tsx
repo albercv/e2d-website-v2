@@ -1,11 +1,6 @@
 import { PageSection, Paragraph, CardGrid } from "../page-primitives"
 import { ProjectCard } from "../project-card"
-import {
-  DELIVERED_PROJECTS,
-  OWN_BLOG_PUBLISHING,
-  OWN_PORTFOLIO,
-  OWN_SITE_ASSISTANT,
-} from "@/lib/showcase/projects"
+import { DELIVERED_PROJECTS, OWN_PROJECTS } from "@/lib/showcase/projects"
 
 export function ProfileDeliveredProjects() {
   return (
@@ -28,9 +23,9 @@ export function ProfileOwnProjects() {
     <PageSection id="proyectos-propios" title="Proyectos propios">
       <Paragraph>Estos proyectos son míos: no son casos de clientes.</Paragraph>
       <CardGrid>
-        <ProjectCard project={OWN_BLOG_PUBLISHING} />
-        <ProjectCard project={OWN_SITE_ASSISTANT} />
-        <ProjectCard project={OWN_PORTFOLIO} />
+        {OWN_PROJECTS.map((project) => (
+          <ProjectCard key={project.id} project={project} />
+        ))}
       </CardGrid>
     </PageSection>
   )
