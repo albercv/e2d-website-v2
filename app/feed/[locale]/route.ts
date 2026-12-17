@@ -47,12 +47,12 @@ function channelLanguage(locale: SupportedLocale): string {
 
 function channelCategories(locale: SupportedLocale): string[] {
   if (locale === "es") {
-    return ["Automatización", "Tecnología", "IA", "Desarrollo Web", "PYMEs", "Chatbots", "WhatsApp", "n8n"]
+    return ["Automatización", "Tecnología", "IA", "Desarrollo Web", "PYMEs", "Chatbots", "WhatsApp"]
   }
   if (locale === "it") {
-    return ["Automazione", "Tecnologia", "IA", "Sviluppo Web", "PMI", "Chatbot", "WhatsApp", "n8n"]
+    return ["Automazione", "Tecnologia", "IA", "Sviluppo Web", "PMI", "Chatbot", "WhatsApp"]
   }
-  return ["Automation", "Technology", "AI", "Web Development", "SME", "Chatbots", "WhatsApp", "n8n"]
+  return ["Automation", "Technology", "AI", "Web Development", "SME", "Chatbots", "WhatsApp"]
 }
 
 function selectPosts(all: RuntimePost[], locale: SupportedLocale): RuntimePost[] {
