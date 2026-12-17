@@ -41,8 +41,9 @@ export function AutomationTools() {
   return (
     <PageSection id="herramientas" title="Herramientas que se pueden conectar">
       <Paragraph>
-        CRM, ERP y bases de datos; n8n para orquestar los flujos; WhatsApp; Stripe para los pagos; el correo
-        electrónico; y las APIs de modelos de lenguaje como OpenAI, Anthropic Claude, Google Gemini o DeepSeek.
+        CRM, ERP y bases de datos; el n8n u otra herramienta de automatización que ya uses; WhatsApp; Stripe para los
+        pagos; el correo electrónico; y las APIs de modelos de lenguaje como OpenAI, Anthropic Claude, Google Gemini o
+        DeepSeek.
       </Paragraph>
       <Paragraph>
         La condición habitual es que la herramienta ofrezca API, webhooks o exportación de datos. Lo compruebo antes de
