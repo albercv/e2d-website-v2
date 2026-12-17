@@ -17,7 +17,7 @@ export default function Page() {
           src="/images/dashboard-agente-ia.jpg"
           width={1200}
           height={630}
-          alt="Dashboard Agente IA"
+          alt="Dashboard del agente de IA"
           className="w-full h-auto rounded-md object-cover"
           priority
         />

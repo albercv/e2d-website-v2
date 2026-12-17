@@ -17,7 +17,7 @@ export default function Page() {
           src="/images/agente-ia-chatbot.jpg"
           width={1200}
           height={630}
-          alt="Agente IA Chatbot"
+          alt="Agente de IA para chatbot, pack base de Evolve2Digital"
           className="w-full h-auto rounded-md object-cover"
           priority
         />

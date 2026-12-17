@@ -17,7 +17,7 @@ export default function Page() {
           src="/images/agente-extra-integracion.jpg"
           width={1200}
           height={630}
-          alt="Integraciones y acciones extra"
+          alt="Integraciones y acciones extra del agente de IA"
           className="w-full h-auto rounded-md object-cover"
           priority
         />

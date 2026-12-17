@@ -17,7 +17,7 @@ export default function Page() {
           src="/images/consultoria-grande.jpg"
           width={1200}
           height={630}
-          alt="Consultoría – Grande"
+          alt="Consultoría para un proyecto grande"
           className="w-full h-auto rounded-md object-cover"
           priority
         />
