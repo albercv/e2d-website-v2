@@ -10,6 +10,7 @@ import { buildHreflangLanguages } from "./hreflang"
 export type SpanishOnlySlug =
   | "alberto-carrasco"
   | "desarrollo-software-madrid"
+  | "desarrollo-web-a-medida"
   | "automatizacion-procesos-ia"
 
 export interface SpanishOnlyPageInfo {
@@ -36,10 +37,18 @@ export const SPANISH_ONLY_PAGES: readonly SpanishOnlyPageInfo[] = [
   {
     slug: "desarrollo-software-madrid",
     kind: "service",
-    lastModified: "2026-10-20",
+    lastModified: "2026-12-17",
     label: "Desarrollo de software en Madrid",
     summary:
       "Desarrollo de software a medida para empresas de la Comunidad de Madrid y del resto de España, en remoto: problemas que resuelve, proceso, integraciones, presupuesto y mantenimiento.",
+  },
+  {
+    slug: "desarrollo-web-a-medida",
+    kind: "service",
+    lastModified: "2026-12-17",
+    label: "Desarrollo web a medida",
+    summary:
+      "Diseño y desarrollo de webs y aplicaciones web a medida para empresas de toda España y del norte de Europa, en remoto: cuándo compensa frente a una plantilla, qué puede hacer la web, ejemplos en producción, precio y plazo, y código propiedad del cliente.",
   },
   {
     slug: "automatizacion-procesos-ia",

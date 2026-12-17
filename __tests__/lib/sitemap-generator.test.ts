@@ -235,14 +235,18 @@ body
 })
 
 describe("Spanish-only pages in the sitemap", () => {
-  const SPANISH_ONLY_SLUGS = ["alberto-carrasco", "desarrollo-software-madrid", "automatizacion-procesos-ia"]
+  const SPANISH_ONLY_SLUGS = ["alberto-carrasco", "desarrollo-software-madrid", "desarrollo-web-a-medida", "automatizacion-procesos-ia"]
+  const CONTENT_DATE: Record<string, string> = {
+    "desarrollo-web-a-medida": "2026-12-17",
+    "desarrollo-software-madrid": "2026-12-17",
+  }
 
   it.each(SPANISH_ONLY_SLUGS)("lists /es/%s once, dated with its content date", async (slug) => {
     const entries = await mod.generateAISitemap()
     const url = `https://evolve2digital.com/es/${slug}`
     const matches = entries.filter(e => e.url === url)
     expect(matches).toHaveLength(1)
-    expect(new Date(matches[0].lastModified as any).toISOString().slice(0, 10)).toBe("2026-10-20")
+    expect(new Date(matches[0].lastModified as any).toISOString().slice(0, 10)).toBe(CONTENT_DATE[slug] ?? "2026-10-20")
   })
 
   it.each(SPANISH_ONLY_SLUGS)("declares only es-ES and x-default as alternates of /es/%s", async (slug) => {

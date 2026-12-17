@@ -14,6 +14,7 @@ import { AboutSection } from "@/components/sections/about-section"
 const SPANISH_ONLY_HREFS = [
   "/es/alberto-carrasco",
   "/es/desarrollo-software-madrid",
+  "/es/desarrollo-web-a-medida",
   "/es/automatizacion-procesos-ia",
 ]
 const profileLinks = () =>

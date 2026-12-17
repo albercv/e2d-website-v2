@@ -1,4 +1,4 @@
-import { PageSection, Paragraph, BulletList, Strong } from "../page-primitives"
+import { PageSection, Paragraph, BulletList, TextLink, Strong } from "../page-primitives"
 
 export function SoftwareProblems() {
   return (
@@ -24,12 +24,12 @@ export function SoftwareProjectTypes() {
     <PageSection id="tipos-de-proyecto" title="Tipos de proyecto">
       <BulletList
         items={[
-          <><Strong>Webs y aplicaciones web a medida.</Strong> Páginas de programas o servicios, reservas, áreas privadas.</>,
-          <><Strong>Tiendas online.</Strong> Comercio electrónico con el catálogo y el proceso de compra que necesitas.</>,
-          <><Strong>Webs corporativas.</Strong> Presencia de empresa clara, rápida y fácil de mantener.</>,
+          <>
+            <Strong>Webs y aplicaciones web a medida.</Strong> Reservas y pagos, varios idiomas, configuradores o áreas
+            privadas. Lo cuento en <TextLink href="/es/desarrollo-web-a-medida">desarrollo web a medida</TextLink>.
+          </>,
           <><Strong>Paneles de control.</Strong> Estadísticas y visores de datos para ver lo que ocurre en tu negocio.</>,
           <><Strong>CRM y ERP a medida.</Strong> Seguimiento de clientes, pedidos, inventario o facturación.</>,
-          <><Strong>Reservas y pagos online.</Strong> Reserva y cobro con Stripe sin intercambiar mensajes manuales.</>,
         ]}
       />
     </PageSection>

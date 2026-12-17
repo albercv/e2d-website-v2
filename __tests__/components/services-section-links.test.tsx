@@ -18,7 +18,7 @@ describe("ServicesSection links to the Spanish-only service pages", () => {
   })
 
   it.each([
-    ["web.title", "/es/desarrollo-software-madrid"],
+    ["web.title", "/es/desarrollo-web-a-medida"],
     ["erp.title", "/es/desarrollo-software-madrid"],
     ["crm.title", "/es/desarrollo-software-madrid"],
     ["automation.title", "/es/automatizacion-procesos-ia"],

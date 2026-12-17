@@ -218,9 +218,15 @@ describe("SpanishOnlyPage shell", () => {
 })
 
 describe("SPANISH_ONLY_PAGES and shared constants", () => {
+  // Pages whose content changed after the 2026-10-20 audit.
+  const CONTENT_DATE: Record<string, string> = {
+    "desarrollo-web-a-medida": "2026-12-17",
+    "desarrollo-software-madrid": "2026-12-17",
+  }
+
   it("dates every page with the content date, not the build date", () => {
     for (const page of SPANISH_ONLY_PAGES) {
-      expect(page.lastModified).toBe("2026-10-20")
+      expect(page.lastModified).toBe(CONTENT_DATE[page.slug] ?? "2026-10-20")
     }
   })
 
