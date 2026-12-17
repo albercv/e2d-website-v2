@@ -17,7 +17,7 @@ export default function Page() {
           src="/images/consultoria-pequena.jpg"
           width={1200}
           height={630}
-          alt="Consultoría – Pequeña"
+          alt="Consultoría para un proyecto pequeño"
           className="w-full h-auto rounded-md object-cover"
           priority
         />
