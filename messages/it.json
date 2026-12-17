@@ -72,8 +72,8 @@
   },
   "about": {
     "title": "Alberto Carrasco",
-    "subtitle": "Sviluppatore fullstack esperto in React JavaScript, Spring Boot Java, n8n, OpenAI, Claude e Gemini",
-    "description": "Esperto in React, Next.js, n8n e database vettoriali. Focus su ROI e conformità GDPR per le PMI.",
+    "subtitle": "Sviluppatore fullstack esperto in React JavaScript, Spring Boot Java, OpenAI, Claude e Gemini",
+    "description": "Esperto in React, Next.js e database vettoriali. Focus su ROI e conformità GDPR per le PMI.",
     "profileLink": "Di più sul mio lavoro (pagina in spagnolo)"
   },
   "blog": {

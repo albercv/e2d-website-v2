@@ -118,10 +118,10 @@ export class RSSGenerator {
       managingEditor: "hello@evolve2digital.com (Alberto Carrasco)",
       webMaster: "hello@evolve2digital.com (Alberto Carrasco)",
       category: isSpanish 
-        ? ["Automatización", "Tecnología", "IA", "Desarrollo Web", "PYMEs", "Chatbots", "WhatsApp", "n8n"]
+        ? ["Automatización", "Tecnología", "IA", "Desarrollo Web", "PYMEs", "Chatbots", "WhatsApp"]
         : isItalian
-          ? ["Automazione", "Tecnologia", "IA", "Sviluppo Web", "PMI", "Chatbot", "WhatsApp", "n8n"]
-          : ["Automation", "Technology", "AI", "Web Development", "SME", "Chatbots", "WhatsApp", "n8n"],
+          ? ["Automazione", "Tecnologia", "IA", "Sviluppo Web", "PMI", "Chatbot", "WhatsApp"]
+          : ["Automation", "Technology", "AI", "Web Development", "SME", "Chatbots", "WhatsApp"],
       generator: "E2D RSS Generator v2.0 - AI Optimized",
       docs: "https://www.rssboard.org/rss-specification",
       ttl: this.config.cacheTTL / 60, // Convert to minutes

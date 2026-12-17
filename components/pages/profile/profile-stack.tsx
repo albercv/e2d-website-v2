@@ -4,7 +4,7 @@ import { PageSection, Paragraph } from "../page-primitives"
 const STACK: ReadonlyArray<{ area: string; tools: string }> = [
   { area: "Web y aplicaciones", tools: "React, Next.js, TypeScript" },
   { area: "Servidor y datos", tools: "Node.js, PostgreSQL, Java Spring Boot, Groovy/Grails" },
-  { area: "Automatización e IA", tools: "n8n y las APIs de OpenAI, Anthropic Claude, Google Gemini y DeepSeek" },
+  { area: "Automatización e IA", tools: "APIs de OpenAI, Anthropic Claude, Google Gemini y DeepSeek" },
   { area: "Integraciones", tools: "API de WhatsApp, Stripe" },
 ]
 

@@ -189,7 +189,7 @@ export class JsonLdGenerator {
       articleSection: post.category || (post.locale === "es" ? "Automatización" : "Automation"),
       keywords: post.tags || [
         "automatización", "chatbots", "WhatsApp", "voicebots", "PYME",
-        "desarrollo web", "React", "Next.js", "n8n", "IA"
+        "desarrollo web", "React", "Next.js", "IA"
       ],
       wordCount: post.wordCount,
       timeRequired: post.readingTime ? `PT${Math.ceil(post.readingTime.minutes)}M` : "PT5M",
@@ -538,9 +538,9 @@ export const defaultJsonLdConfig: JsonLdConfig = {
       it: "Sviluppatore Full-Stack e Specialista in Automazione"
     },
     description: {
-      es: "Experto en React, Next.js, n8n y bases de datos vectoriales. Enfoque en ROI y cumplimiento GDPR para PYMEs españolas.",
-      en: "Expert in React, Next.js, n8n and vector databases. Focused on ROI and GDPR compliance for Spanish SMEs.",
-      it: "Esperto in React, Next.js, n8n e database vettoriali. Focus su ROI e conformità GDPR per le PMI spagnole."
+      es: "Experto en React, Next.js y bases de datos vectoriales. Enfoque en ROI y cumplimiento GDPR para PYMEs españolas.",
+      en: "Expert in React, Next.js and vector databases. Focused on ROI and GDPR compliance for Spanish SMEs.",
+      it: "Esperto in React, Next.js e database vettoriali. Focus su ROI e conformità GDPR per le PMI spagnole."
     },
     url: PERSON_PROFILE_URL,
     email: "hello@evolve2digital.com",
@@ -549,17 +549,17 @@ export const defaultJsonLdConfig: JsonLdConfig = {
     expertise: {
       es: [
         "React", "Next.js", "TypeScript", "Node.js", "Python",
-        "n8n", "OpenAI", "Claude", "Gemini", "WhatsApp API",
+        "OpenAI", "Claude", "Gemini", "WhatsApp API",
         "Automatización", "SEO", "GDPR", "Bases de datos vectoriales"
       ],
       en: [
         "React", "Next.js", "TypeScript", "Node.js", "Python",
-        "n8n", "OpenAI", "Claude", "Gemini", "WhatsApp API",
+        "OpenAI", "Claude", "Gemini", "WhatsApp API",
         "Automation", "SEO", "GDPR", "Vector databases"
       ],
       it: [
         "React", "Next.js", "TypeScript", "Node.js", "Python",
-        "n8n", "OpenAI", "Claude", "Gemini", "WhatsApp API",
+        "OpenAI", "Claude", "Gemini", "WhatsApp API",
         "Automazione", "SEO", "GDPR", "Database vettoriali"
       ]
     }

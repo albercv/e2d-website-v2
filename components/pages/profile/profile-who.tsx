@@ -38,7 +38,7 @@ export function ProfileSpecialties() {
         </InfoCard>
         <InfoCard title="Automatización con IA">
           <p>
-            Automatizo procesos con n8n y con modelos de OpenAI, Anthropic Claude, Google Gemini y DeepSeek: asistentes
+            Automatizo procesos con modelos de OpenAI, Anthropic Claude, Google Gemini y DeepSeek: asistentes
             que responden con tu propio contenido, emails transaccionales, reservas y publicación de contenidos.
           </p>
           <p>
