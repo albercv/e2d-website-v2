@@ -1,6 +1,4 @@
-import { PageSection, Paragraph, BulletList } from "../page-primitives"
-
-const strong = (text: string) => <strong className="font-semibold text-foreground">{text}</strong>
+import { PageSection, Paragraph, BulletList, Strong } from "../page-primitives"
 
 export function SoftwareProblems() {
   return (
@@ -26,12 +24,12 @@ export function SoftwareProjectTypes() {
     <PageSection id="tipos-de-proyecto" title="Tipos de proyecto">
       <BulletList
         items={[
-          <>{strong("Webs y aplicaciones web a medida.")} Páginas de programas o servicios, reservas, áreas privadas.</>,
-          <>{strong("Tiendas online.")} Comercio electrónico con el catálogo y el proceso de compra que necesitas.</>,
-          <>{strong("Webs corporativas.")} Presencia de empresa clara, rápida y fácil de mantener.</>,
-          <>{strong("Paneles de control.")} Estadísticas y visores de datos para ver lo que ocurre en tu negocio.</>,
-          <>{strong("CRM y ERP a medida.")} Seguimiento de clientes, pedidos, inventario o facturación.</>,
-          <>{strong("Reservas y pagos online.")} Reserva y cobro con Stripe sin intercambiar mensajes manuales.</>,
+          <><Strong>Webs y aplicaciones web a medida.</Strong> Páginas de programas o servicios, reservas, áreas privadas.</>,
+          <><Strong>Tiendas online.</Strong> Comercio electrónico con el catálogo y el proceso de compra que necesitas.</>,
+          <><Strong>Webs corporativas.</Strong> Presencia de empresa clara, rápida y fácil de mantener.</>,
+          <><Strong>Paneles de control.</Strong> Estadísticas y visores de datos para ver lo que ocurre en tu negocio.</>,
+          <><Strong>CRM y ERP a medida.</Strong> Seguimiento de clientes, pedidos, inventario o facturación.</>,
+          <><Strong>Reservas y pagos online.</Strong> Reserva y cobro con Stripe sin intercambiar mensajes manuales.</>,
         ]}
       />
     </PageSection>
