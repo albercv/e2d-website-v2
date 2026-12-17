@@ -715,17 +715,17 @@ main { flex: 1; display: flex; min-height: 0; }
   },
   {
    "id": "seo:images",
-   "label": "Rutas imagen force-static (12)",
+   "label": "Imágenes de servicios (6)",
    "type": "seo",
    "module": "seo",
    "layer": "web",
-   "description": "12 rutas app/images/*/route.ts que sirven placeholders base64 con cache immutable de 1 año.",
-   "tooltip": "Imágenes servidas como rutas",
+   "description": "6 imágenes JPEG estáticas en public/images/ que usan las páginas de precio de /es/servicios y el feed de OpenAI Merchant (image_link).",
+   "tooltip": "Imágenes estáticas de los servicios",
    "sourceFiles": [
     {
-     "path": "app/images/agent-base.png/route.ts",
-     "symbol": "GET (patrón repetido ×12)",
-     "lines": "10-21"
+     "path": "lib/merchant/products.ts",
+     "symbol": "PRODUCTS[].image_link (×6)",
+     "lines": "69"
     }
    ],
    "confidence": "high",

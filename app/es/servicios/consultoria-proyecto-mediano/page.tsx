@@ -17,7 +17,7 @@ export default function Page() {
           src="/images/consultoria-mediana.jpg"
           width={1200}
           height={630}
-          alt="Consultoría – Mediana"
+          alt="Consultoría para un proyecto mediano"
           className="w-full h-auto rounded-md object-cover"
           priority
         />
