@@ -52,7 +52,7 @@ export const AUGUST_COLLECTION: ShowcaseProject = {
   evidence: "client",
   url: "https://augustore.es",
   domain: "augustore.es",
-  summary: "Tienda online (comercio electrónico).",
+  summary: "Catálogo de arte con ficha por obra, buscador y asistente de IA.",
 }
 
 export const ABY_FOODS: ShowcaseProject = {

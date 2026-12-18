@@ -33,9 +33,9 @@ const services = [
   },
 ]
 
-// Web, ERP and CRM are all custom software; both pages exist only in Spanish.
+// ERP and CRM are custom software, the web has its own page; all exist only in Spanish.
 const DETAIL_PAGE_BY_SERVICE: Record<string, SpanishOnlySlug> = {
-  web: "desarrollo-software-madrid",
+  web: "desarrollo-web-a-medida",
   erp: "desarrollo-software-madrid",
   crm: "desarrollo-software-madrid",
   automation: "automatizacion-procesos-ia",

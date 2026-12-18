@@ -18,6 +18,7 @@ jest.mock("@/components/contact/contact-modal", () => ({ ContactModal: () => nul
 jest.mock("@/components/blog/latest-posts", () => ({ LatestPosts: () => null }))
 
 import SoftwarePage, { generateMetadata as softwareMetadata } from "@/app/[locale]/desarrollo-software-madrid/page"
+import WebPage, { generateMetadata as webMetadata } from "@/app/[locale]/desarrollo-web-a-medida/page"
 import AutomationPage, { generateMetadata as automationMetadata } from "@/app/[locale]/automatizacion-procesos-ia/page"
 import { AREA_SERVED, ORGANIZATION_ID, WEBSITE_ID } from "@/lib/seo/entities"
 
@@ -37,6 +38,12 @@ const PAGES: PageModule[] = [
     Page: SoftwarePage,
     generateMetadata: softwareMetadata,
     titleIncludes: "Madrid",
+  },
+  {
+    slug: "desarrollo-web-a-medida",
+    Page: WebPage,
+    generateMetadata: webMetadata,
+    titleIncludes: "Desarrollo web a medida",
   },
   {
     slug: "automatizacion-procesos-ia",
@@ -134,7 +141,7 @@ describe.each([
       inLanguage: "es-ES",
       isPartOf: { "@id": WEBSITE_ID },
       about: { "@id": `${url}#service` },
-      dateModified: "2026-10-20",
+      dateModified: slug === "desarrollo-software-madrid" ? "2026-12-17" : "2026-10-20",
     })
   })
 

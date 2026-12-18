@@ -11,18 +11,27 @@ import robots from "../../app/robots"
 const SITE = "https://evolve2digital.com"
 const parsed = robotsParser(`${SITE}/robots.txt`, resolveRobots(robots()))
 
-const AGENTS = [
-  "Googlebot",
-  "Bingbot",
+const DOCUMENTED_AI_AGENTS = [
   "GPTBot",
   "OAI-SearchBot",
-  "Google-Extended",
-  "ClaudeBot",
   "ChatGPT-User",
+  "OAI-AdsBot",
+  "ClaudeBot",
+  "Claude-SearchBot",
+  "Claude-User",
+  "Google-Extended",
   "PerplexityBot",
+  "Perplexity-User",
+  "Meta-WebIndexer",
+  "Meta-ExternalAgent",
+  "Meta-ExternalFetcher",
+  "MistralAI-Index",
+  "MistralAI-User",
+  "MistralAI-Training",
   "Applebot-Extended",
-  "SomeUnknownBot",
 ]
+
+const AGENTS = ["Googlebot", "Bingbot", ...DOCUMENTED_AI_AGENTS, "SomeUnknownBot"]
 
 const PUBLIC_ASSETS = [
   `${SITE}/_next/static/chunks/app/page-0123abcd.js`,
@@ -91,7 +100,7 @@ describe("robots.txt as served (effective rules)", () => {
 
   it("keeps MCP discovery and training preferences unchanged", () => {
     const mcpPaths = [`${SITE}/api/mcp`, `${SITE}/.well-known/oauth-authorization-server`]
-    for (const ua of ["GPTBot", "ClaudeBot", "ChatGPT-User"]) {
+    for (const ua of ["GPTBot", "OAI-SearchBot", "ChatGPT-User", "ClaudeBot", "Claude-SearchBot", "Claude-User"]) {
       for (const url of mcpPaths) {
         expect({ ua, url, allowed: parsed.isAllowed(url, ua) }).toEqual({
           ua,
@@ -107,6 +116,29 @@ describe("robots.txt as served (effective rules)", () => {
         url,
         allowed: true,
       })
+    }
+  })
+
+  it.each(AGENTS)("lets %s read the public site", ua => {
+    const urls = [
+      `${SITE}/es/desarrollo-web-a-medida`,
+      `${SITE}/es/blog/`,
+      `${SITE}/llms.txt`,
+      `${SITE}/sitemap.xml`,
+    ]
+    for (const url of urls) {
+      expect({ ua, url, allowed: parsed.isAllowed(url, ua) }).toEqual({
+        ua,
+        url,
+        allowed: true,
+      })
+    }
+  })
+
+  it("serializes a User-Agent line for every documented AI agent", () => {
+    const text = resolveRobots(robots())
+    for (const ua of DOCUMENTED_AI_AGENTS) {
+      expect({ ua, found: text.includes(`User-Agent: ${ua}\n`) }).toEqual({ ua, found: true })
     }
   })
 })
