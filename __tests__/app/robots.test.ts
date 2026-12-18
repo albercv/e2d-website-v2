@@ -1,7 +1,7 @@
 /**
  * @jest-environment node
  */
-import robots, { NEXT_PUBLIC_ASSETS_ALLOW } from "../../app/robots"
+import robots, { MCP_AI_AGENTS, NEXT_PUBLIC_ASSETS_ALLOW } from "../../app/robots"
 
 describe("robots() metadata route", () => {
   const out = robots()
@@ -43,7 +43,11 @@ describe("robots() metadata route", () => {
     expect(conflicts).toEqual([])
   })
 
-  it("does not block MCP/OAuth discovery for ClaudeBot, GPTBot, ChatGPT-User", () => {
+  it("includes Claude-User in MCP_AI_AGENTS (claude.ai connector calls /api/mcp as Claude-User)", () => {
+    expect(MCP_AI_AGENTS).toContain("Claude-User")
+  })
+
+  it("does not block MCP/OAuth discovery for any MCP AI agent", () => {
     // Estos crawlers son los que respaldan los conectores MCP de Claude.ai
     // y ChatGPT. Bloquearles `/api/mcp`, `/sse` o los `.well-known/oauth-*`
     // rompe el re-discovery del manifest tras un reinicio del conector.
@@ -53,7 +57,7 @@ describe("robots() metadata route", () => {
       "/.well-known/oauth-authorization-server",
       "/.well-known/oauth-protected-resource",
     ]
-    for (const ua of ["ClaudeBot", "GPTBot", "ChatGPT-User"]) {
+    for (const ua of MCP_AI_AGENTS) {
       const r = byAgent(ua)
       expect(r).toBeDefined()
       const disallow = Array.isArray(r!.disallow) ? r!.disallow : [r!.disallow ?? ""]
@@ -65,14 +69,14 @@ describe("robots() metadata route", () => {
     }
   })
 
-  it("allows MCP/OAuth discovery paths for ClaudeBot, GPTBot and ChatGPT-User", () => {
+  it("allows MCP/OAuth discovery paths for any MCP AI agent", () => {
     const expected = [
       "/api/mcp",
       "/sse",
       "/.well-known/oauth-authorization-server",
       "/.well-known/oauth-protected-resource",
     ]
-    for (const ua of ["ClaudeBot", "GPTBot", "ChatGPT-User"]) {
+    for (const ua of MCP_AI_AGENTS) {
       const r = byAgent(ua)
       expect(r).toBeDefined()
       const allow = Array.isArray(r!.allow) ? r!.allow : [r!.allow]
@@ -90,9 +94,21 @@ describe("robots() metadata route", () => {
     expect(disallow).not.toContain("/*.json$")
   })
 
-  it("declares PerplexityBot and Applebot-Extended", () => {
-    expect(byAgent("PerplexityBot")).toBeDefined()
-    expect(byAgent("Applebot-Extended")).toBeDefined()
+  it("declares every documented AI crawler and assistant", () => {
+    const documented = [
+      "GPTBot", "OAI-SearchBot", "ChatGPT-User", "OAI-AdsBot",
+      "ClaudeBot", "Claude-SearchBot", "Claude-User",
+      "Google-Extended", "PerplexityBot", "Perplexity-User",
+      "Meta-WebIndexer", "Meta-ExternalAgent", "Meta-ExternalFetcher",
+      "MistralAI-Index", "MistralAI-User", "MistralAI-Training",
+      "Applebot-Extended",
+    ]
+    for (const ua of documented) {
+      const r = byAgent(ua)
+      expect({ ua, defined: r !== undefined }).toEqual({ ua, defined: true })
+      const allow = Array.isArray(r!.allow) ? r!.allow : [r!.allow]
+      expect({ ua, allow }).toEqual({ ua, allow: expect.arrayContaining(["/"]) })
+    }
   })
 
   it("includes /it/docs/ in allow for Bingbot and Google-Extended", () => {

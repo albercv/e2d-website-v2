@@ -42,6 +42,10 @@ export function PageSection({ id, title, children }: PageSectionProps) {
   )
 }
 
+export function Strong({ children }: { children: ReactNode }) {
+  return <strong className="font-semibold text-foreground">{children}</strong>
+}
+
 export function Paragraph({ children }: { children: ReactNode }) {
   return <p className="leading-relaxed text-muted-foreground">{children}</p>
 }
